@@ -11,6 +11,9 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: smeta-rk
     steps:
       - uses: actions/checkout@v4
 
@@ -40,8 +43,8 @@ jobs:
           npx cap sync android
 
       - name: Build debug APK
-        working-directory: android
         run: |
+          cd android
           chmod +x gradlew
           ./gradlew assembleDebug
 
@@ -51,12 +54,11 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: smeta-rk-apk
-          path: smeta-rk.apk
+          path: smeta-rk/smeta-rk.apk
 
       - name: Publish release with APK
         uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
           name: Смета РК, сборка ${{ github.run_number }}
-          files: smeta-rk.apk
-
+          files: smeta-rk/smeta-rk.apk
