@@ -1,1 +1,62 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Check calculation and Excel export
+        run: npm test
+
+      - name: Prepare web files
+        run: |
+          sed -i "s#__REPO__#${{ github.repository }}#" www/config.js
+          cp node_modules/xlsx/dist/xlsx.full.min.js www/xlsx.full.min.js
+
+      - name: Add Android project
+        run: |
+          npx cap add android
+          npx cap sync android
+
+      - name: Build debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Name the APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk smeta-rk.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: smeta-rk-apk
+          path: smeta-rk.apk
+
+      - name: Publish release with APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: Смета РК, сборка ${{ github.run_number }}
+          files: smeta-rk.apk
 
