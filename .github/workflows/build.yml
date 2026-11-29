@@ -40,6 +40,18 @@ jobs:
       - name: Check calculation and Excel export
         run: npm test
 
+      - name: Publish database files
+        if: github.ref == 'refs/heads/main'
+        working-directory: .
+        run: |
+          (cd src/smeta-rk && node tools/export-updates.js)
+          rm -rf updates
+          cp -r src/smeta-rk/updates updates
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add updates
+          if git diff --cached --quiet; then echo "База не изменилась"; else git commit -m "Update database files" && git push; fi
+
       - name: Prepare web files
         run: |
           sed -i "s#__REPO__#${{ github.repository }}#" www/config.js
@@ -49,6 +61,11 @@ jobs:
         run: |
           npx cap add android
           npx cap sync android
+
+      - name: Apply app icon
+        run: |
+          rm -rf android/app/src/main/res/mipmap-anydpi-v26
+          cp -r resources/android/res/. android/app/src/main/res/
 
       - name: Build debug APK
         run: |
