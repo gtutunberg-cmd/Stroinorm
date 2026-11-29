@@ -43,7 +43,7 @@ jobs:
       - name: Prepare web files
         run: |
           sed -i "s#__REPO__#${{ github.repository }}#" www/config.js
-          cp node_modules/xlsx/dist/xlsx.full.min.js www/xlsx.full.min.js
+          cp node_modules/exceljs/dist/exceljs.min.js www/exceljs.min.js
 
       - name: Add Android project
         run: |
