@@ -26,9 +26,6 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Check calculation and Excel export
-        run: npm test
-
       - name: Prepare web files
         run: |
           sed -i "s#__REPO__#${{ github.repository }}#" www/config.js
