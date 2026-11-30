@@ -1,27 +1,33 @@
 {
- "updated": "2026-11-29",
+ "updated": "2026-11-30",
  "docs": [
   {
+   "id": "normatives",
+   "version": "2026.12.02",
+   "status": "действует",
+   "url": "normatives.json"
+  },
+  {
    "id": "method",
-   "version": "2026.12.01",
+   "version": "2026.12.02",
    "status": "действует",
    "url": "method.json"
   },
   {
    "id": "norms",
-   "version": "2026.12.01",
+   "version": "2026.12.02",
    "status": "действует",
    "url": "norms.json"
   },
   {
    "id": "prices",
-   "version": "2026.12.01",
+   "version": "2026.12.02",
    "status": "действует",
    "url": "prices.json"
   },
   {
    "id": "scenarios",
-   "version": "2026.12.01",
+   "version": "2026.12.02",
    "status": "действует",
    "url": "scenarios.json"
   }

@@ -1,7 +1,7 @@
 {
  "id": "scenarios",
  "title": "Опросник по объектам (демо)",
- "version": "2026.12.01",
+ "version": "2026.12.02",
  "status": "действует",
  "demo": true,
  "source": "ДЕМО-данные",
@@ -160,6 +160,11 @@
     ]
    },
    {
+    "id": "winter",
+    "t": "yn",
+    "q": "Работы выполняются в зимний период (применить зимнее удорожание)?"
+   },
+   {
     "id": "sections",
     "t": "multi",
     "q": "Какие разделы работ нужны? (можно несколько)"
@@ -231,6 +236,9 @@
     "works": [
      {
       "norm": "N_ROOF_DEMO",
+      "refs": [
+       "SN_ROOF"
+      ],
       "when": "old",
       "qty": "area",
       "defect": "Износ покрытия, вздутия, трещины, потеря гидроизоляции",
@@ -238,6 +246,10 @@
      },
      {
       "norm": "N_SCREED",
+      "refs": [
+       "SN_FLOOR"
+      ],
+      "hidden": true,
       "when": "baseNew",
       "qty": "area",
       "defect": "",
@@ -245,6 +257,10 @@
      },
      {
       "norm": "N_SCREED",
+      "refs": [
+       "SN_FLOOR"
+      ],
+      "hidden": true,
       "when": "base",
       "qty": "area*basePct/100",
       "defect": "Разрушение и трещины цементной стяжки",
@@ -252,6 +268,9 @@
      },
      {
       "norm": "N_ROOF_BIT",
+      "refs": [
+       "SN_ROOF"
+      ],
       "when": "roofType=='bit'",
       "qty": "area",
       "defect": "Кровельный ковёр не обеспечивает водонепроницаемость",
@@ -259,6 +278,9 @@
      },
      {
       "norm": "N_ROOF_PROF",
+      "refs": [
+       "SN_ROOF"
+      ],
       "when": "roofType=='prof'",
       "qty": "area",
       "defect": "Кровельный ковёр не обеспечивает водонепроницаемость",
@@ -266,6 +288,9 @@
      },
      {
       "norm": "N_ROOF_PVC",
+      "refs": [
+       "SN_ROOF"
+      ],
       "when": "roofType=='pvc'",
       "qty": "area",
       "defect": "Кровельный ковёр не обеспечивает водонепроницаемость",
@@ -273,6 +298,9 @@
      },
      {
       "norm": "N_FLASH",
+      "refs": [
+       "SN_ROOF"
+      ],
       "when": "flash>0",
       "qty": "flash",
       "defect": "Нарушена герметичность примыканий и парапетов",
@@ -322,6 +350,9 @@
     "works": [
      {
       "norm": "N_PLASTER",
+      "refs": [
+       "SN_FINISH"
+      ],
       "when": "plaster",
       "qty": "wallArea",
       "defect": "Отслоение и трещины штукатурного слоя",
@@ -329,6 +360,9 @@
      },
      {
       "norm": "N_PUTTY",
+      "refs": [
+       "SN_FINISH"
+      ],
       "when": "finish",
       "qty": "wallArea+ceilArea",
       "defect": "Неровности и повреждения поверхностей",
@@ -336,6 +370,9 @@
      },
      {
       "norm": "N_PRIME",
+      "refs": [
+       "SN_FINISH"
+      ],
       "when": "finish",
       "qty": "wallArea+ceilArea",
       "defect": "Слабая адгезия поверхностей",
@@ -343,6 +380,9 @@
      },
      {
       "norm": "N_PAINT",
+      "refs": [
+       "SN_FINISH"
+      ],
       "when": "finish",
       "qty": "wallArea+ceilArea",
       "defect": "Загрязнение и износ окрасочного слоя",
@@ -350,6 +390,10 @@
      },
      {
       "norm": "N_SCREED",
+      "refs": [
+       "SN_FLOOR"
+      ],
+      "hidden": true,
       "when": "floor",
       "qty": "floorArea",
       "defect": "Разрушение и трещины стяжки пола",
@@ -381,6 +425,9 @@
     "works": [
      {
       "norm": "N_FAC_INS",
+      "refs": [
+       "SN_THERM"
+      ],
       "when": "insul",
       "qty": "facadeArea",
       "defect": "Недостаточное теплоограждение, промерзание стен",
@@ -388,6 +435,9 @@
      },
      {
       "norm": "N_FAC_PL",
+      "refs": [
+       "SN_FINISH"
+      ],
       "when": "facPlaster",
       "qty": "facadeArea",
       "defect": "Разрушение наружного отделочного слоя",
@@ -419,6 +469,10 @@
     "works": [
      {
       "norm": "N_FOUND",
+      "refs": [
+       "SN_FOUND"
+      ],
+      "hidden": true,
       "when": "foundVol>0",
       "qty": "foundVol",
       "defect": "Новое строительство, дефектов нет",
@@ -430,6 +484,328 @@
       "qty": "brickVol",
       "defect": "Новое строительство, дефектов нет",
       "fix": "Кладка стен"
+     }
+    ]
+   },
+   {
+    "id": "earth",
+    "title": "Земляные работы",
+    "questions": [
+     {
+      "id": "excVol",
+      "t": "num",
+      "q": "Объём разработки грунта (котлован, траншеи), м³ (0, если нет)?",
+      "min": 0
+     },
+     {
+      "id": "backVol",
+      "t": "num",
+      "q": "Объём обратной засыпки, м³ (0, если нет)?",
+      "min": 0
+     },
+     {
+      "id": "sandVol",
+      "t": "num",
+      "q": "Объём песчаной подушки, м³ (0, если нет)?",
+      "min": 0
+     },
+     {
+      "id": "gravVol",
+      "t": "num",
+      "q": "Объём щебёночного основания, м³ (0, если нет)?",
+      "min": 0
+     }
+    ],
+    "works": [
+     {
+      "norm": "N_EXC",
+      "refs": [
+       "SN_FOUND"
+      ],
+      "when": "excVol>0",
+      "qty": "excVol",
+      "defect": "",
+      "fix": "Разработка грунта"
+     },
+     {
+      "norm": "N_SANDPAD",
+      "refs": [
+       "SN_FOUND"
+      ],
+      "hidden": true,
+      "when": "sandVol>0",
+      "qty": "sandVol",
+      "defect": "",
+      "fix": "Устройство песчаной подушки"
+     },
+     {
+      "norm": "N_GRAVPAD",
+      "refs": [
+       "SN_FOUND"
+      ],
+      "hidden": true,
+      "when": "gravVol>0",
+      "qty": "gravVol",
+      "defect": "",
+      "fix": "Устройство щебёночного основания"
+     },
+     {
+      "norm": "N_BACKFILL",
+      "refs": [
+       "SN_FOUND"
+      ],
+      "hidden": true,
+      "when": "backVol>0",
+      "qty": "backVol",
+      "defect": "",
+      "fix": "Обратная засыпка с уплотнением"
+     }
+    ]
+   },
+   {
+    "id": "slabs",
+    "title": "Перекрытия",
+    "questions": [
+     {
+      "id": "slabType",
+      "t": "choice",
+      "q": "Тип перекрытия?",
+      "o": [
+       {
+        "v": "mon",
+        "l": "Монолитное"
+       },
+       {
+        "v": "pre",
+        "l": "Сборные плиты"
+       }
+      ]
+     },
+     {
+      "id": "slabArea",
+      "t": "num",
+      "q": "Площадь перекрытия, м²?",
+      "min": 1
+     },
+     {
+      "id": "slabThick",
+      "t": "num",
+      "q": "Толщина монолитной плиты, м (например 0.2)?",
+      "min": 0.05,
+      "max": 1,
+      "when": "slabType=='mon'"
+     }
+    ],
+    "works": [
+     {
+      "norm": "N_SLAB_MON",
+      "hidden": true,
+      "when": "slabType=='mon'",
+      "qty": "slabArea*slabThick",
+      "defect": "Новое строительство или замена перекрытия",
+      "fix": "Устройство монолитного перекрытия"
+     },
+     {
+      "norm": "N_SLAB_PRE",
+      "when": "slabType=='pre'",
+      "qty": "slabArea",
+      "defect": "Новое строительство или замена перекрытия",
+      "fix": "Монтаж сборных плит"
+     }
+    ]
+   },
+   {
+    "id": "doors",
+    "title": "Окна и двери",
+    "questions": [
+     {
+      "id": "winArea",
+      "t": "num",
+      "q": "Площадь окон, м² (0, если нет)?",
+      "min": 0
+     },
+     {
+      "id": "doorIn",
+      "t": "num",
+      "q": "Межкомнатных дверей, шт (0, если нет)?",
+      "min": 0
+     },
+     {
+      "id": "doorExt",
+      "t": "num",
+      "q": "Входных дверей, шт (0, если нет)?",
+      "min": 0
+     }
+    ],
+    "works": [
+     {
+      "norm": "N_WIN",
+      "when": "winArea>0",
+      "qty": "winArea",
+      "defect": "Износ, потеря теплозащиты, неплотность притворов",
+      "fix": "Замена окон"
+     },
+     {
+      "norm": "N_DOOR_IN",
+      "when": "doorIn>0",
+      "qty": "doorIn",
+      "defect": "Износ, деформация полотен и коробок",
+      "fix": "Замена дверей"
+     },
+     {
+      "norm": "N_DOOR_EXT",
+      "when": "doorExt>0",
+      "qty": "doorExt",
+      "defect": "Износ, потеря запирающих свойств и теплозащиты",
+      "fix": "Замена входных дверей"
+     }
+    ]
+   },
+   {
+    "id": "floors",
+    "title": "Полы (покрытия)",
+    "questions": [
+     {
+      "id": "flTile",
+      "t": "num",
+      "q": "Площадь пола с плиткой, м² (0, если нет)?",
+      "min": 0
+     },
+     {
+      "id": "flLam",
+      "t": "num",
+      "q": "Площадь пола с ламинатом, м² (0, если нет)?",
+      "min": 0
+     },
+     {
+      "id": "flLino",
+      "t": "num",
+      "q": "Площадь пола с линолеумом, м² (0, если нет)?",
+      "min": 0
+     }
+    ],
+    "works": [
+     {
+      "norm": "N_FL_TILE",
+      "refs": [
+       "SN_FLOOR"
+      ],
+      "when": "flTile>0",
+      "qty": "flTile",
+      "defect": "Износ, сколы и отслоение плитки",
+      "fix": "Устройство покрытия из плитки"
+     },
+     {
+      "norm": "N_FL_LAM",
+      "refs": [
+       "SN_FLOOR"
+      ],
+      "when": "flLam>0",
+      "qty": "flLam",
+      "defect": "Износ, вздутие покрытия",
+      "fix": "Устройство покрытия из ламината"
+     },
+     {
+      "norm": "N_FL_LINO",
+      "refs": [
+       "SN_FLOOR"
+      ],
+      "when": "flLino>0",
+      "qty": "flLino",
+      "defect": "Износ, разрывы покрытия",
+      "fix": "Устройство покрытия из линолеума"
+     }
+    ]
+   },
+   {
+    "id": "eng",
+    "title": "Инженерные сети",
+    "questions": [
+     {
+      "id": "radCount",
+      "t": "num",
+      "q": "Радиаторов отопления, шт (0, если нет)?",
+      "min": 0
+     },
+     {
+      "id": "pipeLen",
+      "t": "num",
+      "q": "Длина труб водоснабжения и отопления, м (0, если нет)?",
+      "min": 0
+     },
+     {
+      "id": "sewLen",
+      "t": "num",
+      "q": "Длина канализации, м (0, если нет)?",
+      "min": 0
+     },
+     {
+      "id": "cableLen",
+      "t": "num",
+      "q": "Длина электрического кабеля, м (0, если нет)?",
+      "min": 0
+     },
+     {
+      "id": "socketCnt",
+      "t": "num",
+      "q": "Розеток и выключателей, шт (0, если нет)?",
+      "min": 0
+     }
+    ],
+    "works": [
+     {
+      "norm": "N_HEAT_RAD",
+      "refs": [
+       "SN_HEAT"
+      ],
+      "when": "radCount>0",
+      "qty": "radCount",
+      "defect": "Износ, течи приборов отопления",
+      "fix": "Установка радиаторов"
+     },
+     {
+      "norm": "N_WATER",
+      "refs": [
+       "SN_WATER",
+       "SN_HEAT"
+      ],
+      "hidden": true,
+      "when": "pipeLen>0",
+      "qty": "pipeLen",
+      "defect": "Износ, коррозия, течи трубопроводов",
+      "fix": "Прокладка трубопроводов"
+     },
+     {
+      "norm": "N_SEWER",
+      "refs": [
+       "SN_WATER"
+      ],
+      "hidden": true,
+      "when": "sewLen>0",
+      "qty": "sewLen",
+      "defect": "Износ, засоры, течи канализации",
+      "fix": "Прокладка канализации"
+     },
+     {
+      "norm": "N_CABLE",
+      "refs": [
+       "SN_ELEC"
+      ],
+      "hidden": true,
+      "when": "cableLen>0",
+      "qty": "cableLen",
+      "defect": "Износ изоляции, перегрузка линий",
+      "fix": "Прокладка кабеля"
+     },
+     {
+      "norm": "N_SOCKET",
+      "refs": [
+       "SN_ELEC"
+      ],
+      "when": "socketCnt>0",
+      "qty": "socketCnt",
+      "defect": "Износ, неисправность",
+      "fix": "Установка розеток и выключателей"
      }
     ]
    }
